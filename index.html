@@ -1,0 +1,787 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chukwudi Iloanya | Electrical Engineering Portfolio</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        :root {
+            --primary: #1B6B78;       /* Teal from CV header */
+            --accent-gold: #D9822B;   /* Mustard/Gold from CV header */
+            --accent-coral: #C85238;  /* Coral/Red from CV header */
+            --bg-dark: #0F172A;       /* Deep Slate */
+            --bg-light: #F8FAFC;      /* Crisp Off-White */
+            --card-bg: #FFFFFF;
+            --text-main: #334155;
+            --text-muted: #64748B;
+            --border-color: #E2E8F0;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: var(--bg-light);
+            color: var(--text-main);
+            line-height: 1.6;
+        }
+
+        /* CV Geometric Banner Accent */
+        .cv-banner-strip {
+            height: 6px;
+            width: 100%;
+            background: linear-gradient(90deg, var(--primary) 33%, var(--accent-gold) 33% 66%, var(--accent-coral) 66%);
+            position: fixed;
+            top: 0;
+            left: 0;
+            z-index: 1000;
+        }
+
+        /* Navigation */
+        header {
+            background-color: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(8px);
+            position: sticky;
+            top: 6px;
+            z-index: 999;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 2rem;
+        }
+
+        .logo {
+            font-family: 'Space Grotesk', sans-serif;
+            font-weight: 700;
+            font-size: 1.25rem;
+            color: var(--bg-dark);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .logo span {
+            color: var(--primary);
+        }
+
+        .nav-tabs {
+            display: flex;
+            gap: 0.5rem;
+            list-style: none;
+        }
+
+        .tab-btn {
+            background: none;
+            border: none;
+            padding: 0.6rem 1.1rem;
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: var(--text-muted);
+            cursor: pointer;
+            border-radius: 8px;
+            transition: all 0.2s ease;
+        }
+
+        .tab-btn:hover {
+            color: var(--primary);
+            background-color: #F1F5F9;
+        }
+
+        .tab-btn.active {
+            color: #FFFFFF;
+            background-color: var(--primary);
+        }
+
+        /* Main Container */
+        main {
+            max-width: 1200px;
+            margin: 2rem auto;
+            padding: 0 1.5rem;
+            min-height: 75vh;
+        }
+
+        /* Tab Content Display Logic */
+        .tab-content {
+            display: none;
+            animation: fadeIn 0.3s ease-in-out;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Landing / Hero Section */
+        .hero-card {
+            background: var(--card-bg);
+            border-radius: 16px;
+            border: 1px solid var(--border-color);
+            padding: 3rem 2.5rem;
+            box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.05);
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 2.5rem;
+            align-items: center;
+            margin-bottom: 2rem;
+        }
+
+        .hero-title h1 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 2.75rem;
+            color: var(--bg-dark);
+            line-height: 1.2;
+            margin-bottom: 0.5rem;
+        }
+
+        .hero-subtitle {
+            font-size: 1.2rem;
+            color: var(--primary);
+            font-weight: 600;
+            margin-bottom: 1.25rem;
+        }
+
+        .hero-bio {
+            color: var(--text-main);
+            font-size: 1.05rem;
+            margin-bottom: 1.75rem;
+        }
+
+        .tag-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-bottom: 1.75rem;
+        }
+
+        .badge {
+            background-color: #E0F2FE;
+            color: #0369A1;
+            padding: 0.35rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+
+        .badge.accent {
+            background-color: #FEF3C7;
+            color: #B45309;
+        }
+
+        .badge.coral {
+            background-color: #FFEDD5;
+            color: #C2410C;
+        }
+
+        .hero-actions {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .btn-primary {
+            background-color: var(--primary);
+            color: #FFFFFF;
+            padding: 0.75rem 1.5rem;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn-primary:hover {
+            background-color: #14535E;
+        }
+
+        .btn-outline {
+            border: 1px solid var(--border-color);
+            background: #FFFFFF;
+            color: var(--text-main);
+            padding: 0.75rem 1.5rem;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .btn-outline:hover {
+            background-color: #F8FAFC;
+        }
+
+        /* Quick Info Panel */
+        .info-panel {
+            background: #F8FAFC;
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 1.5rem;
+        }
+
+        .info-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.75rem;
+            margin-bottom: 1rem;
+            font-size: 0.95rem;
+        }
+
+        .info-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .info-item i {
+            color: var(--primary);
+            margin-top: 0.25rem;
+        }
+
+        /* Section Headings */
+        .section-title {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 1.75rem;
+            color: var(--bg-dark);
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .section-title i {
+            color: var(--primary);
+        }
+
+        /* Cards & Timeline Layout */
+        .card-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .card {
+            background: var(--card-bg);
+            border-radius: 12px;
+            border: 1px solid var(--border-color);
+            padding: 1.75rem;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px -5px rgba(0, 0, 0, 0.08);
+        }
+
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 0.75rem;
+        }
+
+        .card-title {
+            font-size: 1.15rem;
+            font-weight: 700;
+            color: var(--bg-dark);
+        }
+
+        .card-company {
+            color: var(--primary);
+            font-weight: 600;
+            font-size: 0.95rem;
+        }
+
+        .card-date {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            background: #F1F5F9;
+            padding: 0.2rem 0.6rem;
+            border-radius: 4px;
+            white-space: nowrap;
+        }
+
+        .card-bullets {
+            list-style-type: disc;
+            padding-left: 1.2rem;
+            color: var(--text-main);
+            font-size: 0.95rem;
+        }
+
+        .card-bullets li {
+            margin-bottom: 0.4rem;
+        }
+
+        /* Skills Layout */
+        .skills-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .skill-box {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 1.5rem;
+        }
+
+        .skill-box-title {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--bg-dark);
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .skill-pills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .pill {
+            background: #F1F5F9;
+            color: var(--bg-dark);
+            border: 1px solid #E2E8F0;
+            padding: 0.4rem 0.85rem;
+            border-radius: 6px;
+            font-size: 0.88rem;
+            font-weight: 500;
+        }
+
+        .pill.highlight {
+            background: #E0F2FE;
+            border-color: #BAE6FD;
+            color: #0369A1;
+        }
+
+        /* Footer */
+        footer {
+            border-top: 1px solid var(--border-color);
+            background: #FFFFFF;
+            padding: 2rem 0;
+            margin-top: 4rem;
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 850px) {
+            .hero-card {
+                grid-template-columns: 1fr;
+            }
+            .nav-container {
+                flex-direction: column;
+                gap: 1rem;
+            }
+            .nav-tabs {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- CV Geometric Palette Accent Strip -->
+    <div class="cv-banner-strip"></div>
+
+    <!-- Top Navigation Header -->
+    <header>
+        <div class="nav-container">
+            <a href="#" class="logo" onclick="switchTab('landing')">
+                <span>Chukwudi</span> Iloanya
+            </a>
+            <ul class="nav-tabs">
+                <li><button class="tab-btn active" onclick="switchTab('landing')">Home</button></li>
+                <li><button class="tab-btn" onclick="switchTab('experience')">Experience</button></li>
+                <li><button class="tab-btn" onclick="switchTab('skills')">Skills & Tools</button></li>
+                <li><button class="tab-btn" onclick="switchTab('leadership')">Leadership & Tutoring</button></li>
+                <li><button class="tab-btn" onclick="switchTab('passions')">Passions</button></li>
+            </ul>
+        </div>
+    </header>
+
+    <main>
+        <!-- TAB 1: LANDING / HOME PAGE -->
+        <section id="landing" class="tab-content active">
+            <div class="hero-card">
+                <div>
+                    <div class="hero-title">
+                        <h1>Chukwudi Iloanya</h1>
+                    </div>
+                    <div class="hero-subtitle">
+                        4th-Year Electrical Engineering Student | University of Cape Town
+                    </div>
+                    <p class="hero-bio">
+                        An inquisitive and driven engineering scholar specializing in electrical power systems, infrastructure, and control systems. Multilingual and multicultural, with hands-on technical experience spanning electrical consulting, power lab panel assembly, and building services.
+                    </p>
+                    <div class="tag-group">
+                        <span class="badge">B.Sc. Electrical Engineering</span>
+                        <span class="badge accent">Polyglot (4 Languages)</span>
+                        <span class="badge coral">UCT Men's Basketball 1st Team</span>
+                    </div>
+                    <div class="hero-actions">
+                        <button class="btn-primary" onclick="switchTab('experience')">
+                            View Work Experience <i class="fa-solid => fa-arrow-right"></i>
+                        </button>
+                        <a href="https://za.linkedin.com/in/chukwudi-iloanya-556417231" target="_blank" class="btn-outline">
+                            <i class="fa-brands fa-linkedin"></i> LinkedIn
+                        </a>
+                    </div>
+                </div>
+
+                <div class="info-panel">
+                    <div class="info-item">
+                        <i class="fa-solid fa-location-dot"></i>
+                        <div><strong>Location:</strong> Cape Town, South Africa / Botswana</div>
+                    </div>
+                    <div class="info-item">
+                        <i class="fa-solid fa-graduation-cap"></i>
+                        <div><strong>Institution:</strong> University of Cape Town (UCT)</div>
+                    </div>
+                    <div class="info-item">
+                        <i class="fa-solid fa-envelope"></i>
+                        <div><strong>Email:</strong> iloanyacj@gmail.com</div>
+                    </div>
+                    <div class="info-item">
+                        <i class="fa-solid fa-language"></i>
+                        <div><strong>Languages:</strong> English, French + 2 regional languages</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- About / Personal Profile Summary -->
+            <h2 class="section-title"><i class="fa-solid fa-user"></i> About Me</h2>
+            <div class="card" style="margin-bottom: 2rem;">
+                <p style="font-size: 1.05rem; margin-bottom: 1rem;">
+                    I grew up in a Christian household with strong Nigerian roots, was raised in Botswana, and am currently pursuing my degree in South Africa. This multicultural journey has given me a natural appreciation for diverse viewpoints and a passion for language learning.
+                </p>
+                <p style="font-size: 1.05rem;">
+                    As the first-born child, natural leadership and accountability are core to how I work—whether leading on the basketball court as team captain, tutoring engineering coursework, or collaborating on multi-disciplinary engineering infrastructure projects.
+                </p>
+            </div>
+
+            <!-- Education Overview -->
+            <h2 class="section-title"><i class="fa-solid fa-school"></i> Academic Background</h2>
+            <div class="card-grid">
+                <div class="card">
+                    <div class="card-header">
+                        <div>
+                            <div class="card-title">B.Sc. in Electrical Engineering</div>
+                            <div class="card-company">University of Cape Town (UCT)</div>
+                        </div>
+                        <span class="card-date">2022 - Present</span>
+                    </div>
+                    <p style="font-size: 0.95rem; color: var(--text-muted);">
+                        Enrolled in 4th year at South Africa's premier tertiary institution, mastering electrical power systems, control systems, signal processing, and engineering design.
+                    </p>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <div>
+                            <div class="card-title">Secondary Education & A-Levels</div>
+                            <div class="card-company">Legae Academy, Botswana</div>
+                        </div>
+                        <span class="card-date">2017 - 2021</span>
+                    </div>
+                    <ul class="card-bullets">
+                        <li><strong>Cambridge AS-Level (2021):</strong> Achieved highest possible grades (4 A's).</li>
+                        <li><strong>Cambridge IGCSE (2020):</strong> 6 A*s and 2 A's across 8 subjects.</li>
+                        <li><strong>School Top Performer:</strong> Highest marks in Computer Science (96%) and Business Studies (94%).</li>
+                        <li>Served as Senior Prefect (2019) and earned multiple inter-school sports medals.</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- TAB 2: WORK EXPERIENCE -->
+        <section id="experience" class="tab-content">
+            <h2 class="section-title"><i class="fa-solid fa-briefcase"></i> Work Experience & Industry Attachment</h2>
+            
+            <div class="card-grid" style="grid-template-columns: 1fr;">
+                <!-- Bigen Africa -->
+                <div class="card">
+                    <div class="card-header">
+                        <div>
+                            <div class="card-title">Vacation Work - Engineering Consultant Trainee</div>
+                            <div class="card-company">Bigen Africa (Cape Town, South Africa)</div>
+                        </div>
+                        <span class="card-date">June 2025 – Dec 2025</span>
+                    </div>
+                    <ul class="card-bullets">
+                        <li>Gained hands-on exposure to the full ECSA (Engineering Council of South Africa) project lifecycle across building services, municipal electrification, and wastewater infrastructure.</li>
+                        <li>Maintained ISO 9001 compliance by organizing and managing critical design documentation and engineering reports.</li>
+                        <li>Participated in site inspections and verified active designs for municipal and Eskom utility submissions.</li>
+                        <li>Gained practical exposure to small power & lighting, overhead and underground electrification, and electrical distribution networks.</li>
+                    </ul>
+                </div>
+
+                <!-- UCT Power Lab -->
+                <div class="card">
+                    <div class="card-header">
+                        <div>
+                            <div class="card-title">Vacation Work - Laboratory Assembly Technician</div>
+                            <div class="card-company">UCT Power Lab</div>
+                        </div>
+                        <span class="card-date">Nov 2024 – Dec 2024</span>
+                    </div>
+                    <ul class="card-bullets">
+                        <li>Assembled and wired a specialized electrical teaching panel donated to a tertiary institution in KwaZulu-Natal (KZN).</li>
+                        <li>Developed hands-on skills in welding, precision drilling, and wiring small electrical components.</li>
+                        <li>Learned to efficiently interpret and execute complex industrial electrical schematics.</li>
+                    </ul>
+                </div>
+
+                <!-- Sharps Electrical -->
+                <div class="card">
+                    <div class="card-header">
+                        <div>
+                            <div class="card-title">Vacation Work - Electrical Contracting Trainee</div>
+                            <div class="card-company">Sharps Electrical (Botswana)</div>
+                        </div>
+                        <span class="card-date">June 2022 – July 2022</span>
+                    </div>
+                    <ul class="card-bullets">
+                        <li>Worked on-site with an established electrical contracting firm during the construction of "The Fields" mall.</li>
+                        <li>Acquired practical field experience in building wiring, power cabling, and installation of fire alarm systems.</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- TAB 3: SKILLS & TOOLS -->
+        <section id="skills" class="tab-content">
+            <h2 class="section-title"><i class="fa-solid fa-gears"></i> Technical & Interpersonal Capabilities</h2>
+            
+            <div class="skills-container">
+                <!-- Engineering Tools -->
+                <div class="skill-box">
+                    <div class="skill-box-title"><i class="fa-solid fa-microchip" style="color: var(--primary);"></i> Engineering Software & Simulation</div>
+                    <div class="skill-pills">
+                        <span class="pill highlight">MATLAB</span>
+                        <span class="pill highlight">DIgSILENT PowerFactory</span>
+                        <span class="pill highlight">ReticMaster</span>
+                        <span class="pill">LTspice</span>
+                        <span class="pill">KiCad (PCB Design)</span>
+                        <span class="pill">AutoCAD 3D</span>
+                        <span class="pill">Altair Feko</span>
+                    </div>
+                </div>
+
+                <!-- Programming -->
+                <div class="skill-box">
+                    <div class="skill-box-title"><i class="fa-solid fa-code" style="color: var(--accent-gold);"></i> Software & Programming</div>
+                    <div class="skill-pills">
+                        <span class="pill highlight">Python</span>
+                        <span class="pill highlight">Java</span>
+                        <span class="pill">C / Embedded C</span>
+                        <span class="pill">Microsoft Excel</span>
+                        <span class="pill">Technical Report Writing</span>
+                    </div>
+                </div>
+
+                <!-- Core Engineering Domains -->
+                <div class="skill-box">
+                    <div class="skill-box-title"><i class="fa-solid fa-bolt" style="color: var(--accent-coral);"></i> Domain Expertise</div>
+                    <div class="skill-pills">
+                        <span class="pill">Power Systems & Electrification</span>
+                        <span class="pill">Circuit Analysis</span>
+                        <span class="pill">Control Systems</span>
+                        <span class="pill">Building Services & Lighting</span>
+                        <span class="pill">ISO 9001 Compliance</span>
+                    </div>
+                </div>
+
+                <!-- Soft Skills -->
+                <div class="skill-box">
+                    <div class="skill-box-title"><i class="fa-solid fa-users" style="color: var(--primary);"></i> Professional Strengths</div>
+                    <div class="skill-pills">
+                        <span class="pill">Natural Leadership & Accountability</span>
+                        <span class="pill">Active Listening & Mentorship</span>
+                        <span class="pill">Multidisciplinary Collaboration</span>
+                        <span class="pill">Time Management & Organization</span>
+                        <span class="pill">Objective Mediation</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- TAB 4: LEADERSHIP & TUTORING -->
+        <section id="leadership" class="tab-content">
+            <h2 class="section-title"><i class="fa-solid fa-handshake-angle"></i> Leadership & Academic Tutoring</h2>
+            
+            <div class="card-grid">
+                <!-- Course Tutor -->
+                <div class="card">
+                    <div class="card-header">
+                        <div>
+                            <div class="card-title">UCT Departmental Course Tutor</div>
+                            <div class="card-company">UCT EEE Department (EEE1008F & EEE2047S)</div>
+                        </div>
+                        <span class="card-date">Feb 2026 – Present</span>
+                    </div>
+                    <p style="font-size: 0.95rem;">Employed by UCT to tutor 1st and 2nd year electrical engineering courses, assisting students in grasping fundamental electrical concepts and problem-solving techniques.</p>
+                </div>
+
+                <!-- Residence Tutor -->
+                <div class="card">
+                    <div class="card-header">
+                        <div>
+                            <div class="card-title">Forest Hill Residence Tutor</div>
+                            <div class="card-company">UCT Student Housing</div>
+                        </div>
+                        <span class="card-date">Feb 2026 – Present</span>
+                    </div>
+                    <p style="font-size: 0.95rem;">Providing academic support and tutoring to residence students in various Electrical Engineering courses.</p>
+                </div>
+
+                <!-- Kolbe Secretary General -->
+                <div class="card">
+                    <div class="card-header">
+                        <div>
+                            <div class="card-title">Secretary General</div>
+                            <div class="card-company">ACTS Kolbe Executive Committee</div>
+                        </div>
+                        <span class="card-date">Oct 2023 – Sep 2025</span>
+                    </div>
+                    <p style="font-size: 0.95rem;">Served on the executive committee of a registered Catholic society at UCT, refining formal communication, organizational logistics, and public speaking.</p>
+                </div>
+
+                <!-- Faculty Mentor -->
+                <div class="card">
+                    <div class="card-header">
+                        <div>
+                            <div class="card-title">EBE Faculty Mentor</div>
+                            <div class="card-company">UCT Engineering & Built Environment</div>
+                        </div>
+                        <span class="card-date">Feb 2024 – Nov 2024</span>
+                    </div>
+                    <p style="font-size: 0.95rem;">Mentored incoming engineering students under the Electrical Engineering department, undergoing specialized training in active listening and student guidance.</p>
+                </div>
+
+                <!-- Carinus Disciplinary -->
+                <div class="card">
+                    <div class="card-header">
+                        <div>
+                            <div class="card-title">Independent Disciplinary Board Member</div>
+                            <div class="card-company">Carinus Disciplinary Committee</div>
+                        </div>
+                        <span class="card-date">Mar 2023 – Oct 2023</span>
+                    </div>
+                    <p style="font-size: 0.95rem;">Elected to serve as an independent house member, applying objective mediation and deep understanding of UCT rules to resolve complex student issues.</p>
+                </div>
+
+                <!-- Carinus Tutor -->
+                <div class="card">
+                    <div class="card-header">
+                        <div>
+                            <div class="card-title">Carinus Residence Tutor</div>
+                            <div class="card-company">Carinus Residence</div>
+                        </div>
+                        <span class="card-date">Feb 2024 – Nov 2024</span>
+                    </div>
+                    <p style="font-size: 0.95rem;">Tutored 1st and 2nd year electrical engineering students residing in the building.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- TAB 5: PASSIONS & INTERESTS -->
+        <section id="passions" class="tab-content">
+            <h2 class="section-title"><i class="fa-solid fa-heart"></i> Passions & Personal Life</h2>
+            
+            <div class="card-grid">
+                <div class="card">
+                    <div class="card-header">
+                        <div class="card-title"><i class="fa-solid fa-basketball" style="color: var(--accent-gold);"></i> Athletic Competition</div>
+                    </div>
+                    <p style="font-size: 0.95rem;">
+                        Huge sports fanatic and active player on the <strong>UCT Men's Basketball 1st Team</strong>. Sports serve as my safe space for focus, teamwork, and maintaining physical resilience alongside heavy academic workloads.
+                    </p>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <div class="card-title"><i class="fa-solid fa-earth-africa" style="color: var(--primary);"></i> Multiculturalism & Polyglotism</div>
+                    </div>
+                    <p style="font-size: 0.95rem;">
+                        Fluent in 4 languages, including <strong>French</strong>, driven by a deep love for French culture and world literature. My experiences in Nigeria, Botswana, and South Africa shape my global outlook.
+                    </p>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <div class="card-title"><i class="fa-solid fa-book-open" style="color: var(--accent-coral);"></i> Reading & Documentaries</div>
+                    </div>
+                    <p style="font-size: 0.95rem;">
+                        In my spare time, I enjoy reading literature and novels, as well as watching documentaries on real-world historical and true-life events.
+                    </p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2026 Chukwudi Iloanya. B.Sc. Electrical Engineering | University of Cape Town</p>
+        <p style="margin-top: 0.4rem; font-size: 0.8rem; color: var(--text-muted);">
+            24C Main Road, Mowbray, Cape Town 4905 | iloanyacj@gmail.com
+        </p>
+    </footer>
+
+    <!-- Interactive Tab Controller JS -->
+    <script>
+        function switchTab(tabId) {
+            // Hide all tab contents
+            const contents = document.querySelectorAll('.tab-content');
+            contents.forEach(content => content.classList.remove('active'));
+
+            // Remove active class from buttons
+            const buttons = document.querySelectorAll('.tab-btn');
+            buttons.forEach(btn => btn.classList.remove('active'));
+
+            // Show selected tab
+            const targetContent = document.getElementById(tabId);
+            if (targetContent) {
+                targetContent.classList.add('active');
+            }
+
+            // Highlight corresponding navbar button
+            buttons.forEach(btn => {
+                if (btn.getAttribute('onclick').includes(tabId)) {
+                    btn.classList.add('active');
+                }
+            });
+
+            // Scroll smoothly to top of main section
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+    </script>
+</body>
+</html>
